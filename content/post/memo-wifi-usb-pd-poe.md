@@ -33,7 +33,7 @@ Do your own risk
 
 piece of cake
 
-![pic1.png](https://blog.akirakko.com/post/memo-wifi-usb-pd-poe/pic1.png)
+![UniFi AP powered via a USB-C power meter, USB-PD trigger board, 48 V step-up converter and Planex PoE injector](https://blog.akirakko.com/post/memo-wifi-usb-pd-poe/pic1.jpg)
 
 I successfully powered up both the UniFi U7 Pro and Cisco 9130 APs using an Anker 737 Power Bank.
 According to my Type-C tester (KM003C) readings, power consumption hovers around 20W.

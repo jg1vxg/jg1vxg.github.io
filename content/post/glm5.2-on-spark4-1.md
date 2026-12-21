@@ -282,18 +282,18 @@ docker run 側の引数。
 
 現在は100GbE 1レールだけで運用している。実測では次の通り。実トラフィックでは別のところに律速がありそう。
 
-![ether-speed-roce-rail.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/ether-speed-roce-rail.png)
+![RoCEレールごとの送受信レート（bits/sec）の24時間推移。ピークは約60 Gb/s](https://blog.akirakko.com/post/glm5.2-on-spark4-1/ether-speed-roce-rail.png)
 
 
 ### Decode Rate / スループット / Prefix cache
 
-![decode-rate-and-agg-thrput.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/decode-rate-and-agg-thrput.png)
+![リクエストあたりのデコード速度（平均18.5 tok/s）と全体の生成スループット（最大49.4 tok/s）の24時間推移](https://blog.akirakko.com/post/glm5.2-on-spark4-1/decode-rate-and-agg-thrput.png)
 
-![prefix-cache-tokens.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/prefix-cache-tokens.png)
+![プロンプトのトークン処理量と、そのうちprefix cacheにヒットした量の24時間推移](https://blog.akirakko.com/post/glm5.2-on-spark4-1/prefix-cache-tokens.png)
 
-![kv-capacity-vs-usage-tokens.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/kv-capacity-vs-usage-tokens.png)
+![KVキャッシュ容量（323,712トークン）に対する使用量の24時間推移](https://blog.akirakko.com/post/glm5.2-on-spark4-1/kv-capacity-vs-usage-tokens.png)
 
-![ttft.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/ttft.png)
+![TTFT（p50/p95/p99）の24時間推移。p99は最大で約40分に達している](https://blog.akirakko.com/post/glm5.2-on-spark4-1/ttft.png)
 TTFT=40分とかなってますね......人間は寝てると思うので良いのですが......
 
 ### 消費電力
@@ -302,9 +302,9 @@ PDU読みの消費電力は4台合計で、7日間の実測が **min 195 W / 平
 
 Nvidia-SMI読みの消費電力と、ACタップ点での4台合計の消費電力は次の通り。
 
-![pwr-comp-nvidia-smi.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/pwr-comp-nvidia-smi.png)
+![nvidia-smiで読んだ4台それぞれのGPU消費電力（W）の24時間推移](https://blog.akirakko.com/post/glm5.2-on-spark4-1/pwr-comp-nvidia-smi.png)
 
-![pwr-comp-pdu-4total.png](https://blog.akirakko.com/post/glm5.2-on-spark4-1/pwr-comp-pdu-4total.png)
+![PDUで測った4台合計の消費電力の24時間推移（平均568 W、最大848 W）](https://blog.akirakko.com/post/glm5.2-on-spark4-1/pwr-comp-pdu-4total.png)
 
 
 ---
