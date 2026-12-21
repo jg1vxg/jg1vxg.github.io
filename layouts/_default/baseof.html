@@ -1,5 +1,5 @@
 <!DOCTYPE html> 
-<html {{if .Site.LanguageCode}}lang="{{.Site.LanguageCode}}"{{end}}>
+<html lang="{{ or .Params.inLanguage .Site.LanguageCode }}">
 {{- partial "head.html" . -}}
 
 <body>
