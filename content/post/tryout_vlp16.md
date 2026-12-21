@@ -45,7 +45,7 @@ https://interface.cqpub.co.jp/magazine/202301/
 
 Ebay で適当な動作確認済みと謳っている品を落札。落札から 3 週間程度で届きました。
 
-![vlp-16-overview.jpg](https://blog.akirakko.com/post/tryout_vlp16_materials/vlp-16-overall.png)
+![届いたVelodyne VLP-16を小型三脚に載せた様子](https://blog.akirakko.com/post/tryout_vlp16_materials/vlp-16-overall.png)
 
 どんなものが来るのやらと戦々恐々としていましたが、けっこう綺麗なものが届いて安堵しました。
 
@@ -110,7 +110,7 @@ GPS のシリアルと PPS を VLP-16 に接続できるようです。
 
 # It works!
 
-![aaa](https://blog.akirakko.com/post/tryout_vlp16_materials/rviz-lidar-itworks.png)
+![RVizでVLP-16の点群が表示されている画面](https://blog.akirakko.com/post/tryout_vlp16_materials/rviz-lidar-itworks.png)
 
 # Reference & SpecialThanks
 

@@ -58,7 +58,7 @@ noindex = false
 
 光トランシーバーは不調のものをいくつか引いた。今回は 10 個購入したうち 2 個はリンクアップせず、また ethtool でも読めなかった。
 
-![shindeta-transi-ba-.png](https://blog.akirakko.com/post/ebay-gekiyasu-100gbe-1/shindeta_toransi-ba-.png)
+![リンクアップしなかったFINISAR 100G-CWDM4 Liteトランシーバー（FTLC1157RGPL6FB1）2個](https://blog.akirakko.com/post/ebay-gekiyasu-100gbe-1/shindeta_toransi-ba-.jpg)
 
 生きてそうな光トランシーバーでは次のように読めた。
 

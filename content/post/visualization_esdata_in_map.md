@@ -21,7 +21,7 @@ Elasticsearch に入っているデータを元に、Kibana で可視化する�
 以下の例は、東京都における年度別・市町村レベル別の人口をヒートマップで可視化したもの。
 市町村の形で縁取られたカラーマップとなっていることが確認できる。
 
-![result-map](https://blog.akirakko.com/post/visualization_esdata_in_map/result-map.png)
+![Kibanaのマップで、東京都の市区町村ごとの人口を色分けしたヒートマップ](https://blog.akirakko.com/post/visualization_esdata_in_map/result-map.jpg)
 
 ## 事前準備
 
