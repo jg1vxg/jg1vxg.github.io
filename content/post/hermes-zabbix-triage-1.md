@@ -216,7 +216,7 @@ Hermesのツール呼び出しは、1回ごとに1件、Elasticsearchに監査�
 {
   "@timestamp": "2026-12-01T13:19:02+09:00",
   "event":   { "action": "svc.restart", "outcome": "success" },
-  "host":    { "name": "web01.example.jp" },
+  "host":    { "name": "web01.example.akirakko.com" },
   "process": { "args": ["sudo", "-n", "systemctl", "restart", "nginx"], "exit_code": 0 },
   "user":    { "name": "opsagent" }
 }

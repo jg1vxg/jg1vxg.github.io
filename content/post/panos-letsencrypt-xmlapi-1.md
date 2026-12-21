@@ -44,12 +44,12 @@ Let's Encryptの証明書の有効期間は短くなっていく。既定のclas
 
 ```sh
 # .env
-PAN_HOST=fw.example.jp         # 管理IF
-PAN_ADMIN=svc-certpull         # 部分コミットの対象にする管理者（APIキーの持ち主）
-PAN_VSYS=vsys1                 # 証明書を入れるvsys
-PAN_CACERT=./fw-mgmt.pem       # 管理IFの証明書
-CERT_NAME=www-inbound          # Palo上の証明書オブジェクト名
-SRC_HOST=www.example.jp
+PAN_HOST=fw.example.akirakko.com  # 管理IF
+PAN_ADMIN=svc-certpull            # 部分コミットの対象にする管理者（APIキーの持ち主）
+PAN_VSYS=vsys1                    # 証明書を入れるvsys
+PAN_CACERT=./fw-mgmt.pem          # 管理IFの証明書
+CERT_NAME=www-inbound             # Palo上の証明書オブジェクト名
+SRC_HOST=www.example.akirakko.com
 SRC_PATH=palo-ssl-auto/fullchain.pem
 ```
 

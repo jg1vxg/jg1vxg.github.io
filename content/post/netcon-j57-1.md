@@ -351,8 +351,8 @@ router bgp 65057
 ```markdown
 ## 実施した設定
 
-### 1. DNS-01: www.example.com の A レコード追加
-/etc/bind/example.com.zone に `www IN A 203.0.113.1` を追記
+### 1. DNS-01: www.example.akirakko.com の A レコード追加
+/etc/bind/example.akirakko.com.zone に `www IN A 203.0.113.1` を追記
 rc-service named restart
 
 ### 2. CDN-01: Varnish VCL 設定
