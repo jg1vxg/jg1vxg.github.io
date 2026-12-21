@@ -14,9 +14,9 @@ Infinibandを使ったときにどんなコマンドを実行したかのメモ
 <!--more-->
 
 
-# 環境
+## 環境
 1:1の対向
-## master (subnetmanager)
+### master (subnetmanager)
 lumen
 ```sh
 (base) testuser@lumen:~$ uname -a
@@ -36,7 +36,7 @@ VERSION_CODENAME=focal
 UBUNTU_CODENAME=focal
 ```
 
-## client
+### client
 ```sh
 root@ampere:~# uname -a
 Linux ampere 6.5.0-27-generic #28~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Mar 15 10:51:06 UTC 2 x86_64 x86_64 x86_64 GNU/Linux

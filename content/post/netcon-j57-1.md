@@ -14,7 +14,7 @@ noindex = false
 NETCON (JANOG57) の問題回答にClaude Codeを使ってみたのでそのまとめ
 <!--more-->
 
-# NETCON (JANOG57) に Claude Codeを使ってみた話
+NETCON (JANOG57) に Claude Codeを使ってみた話
 
 ※人間追記1：この記事はClaude Codeによって執筆されました。
 
