@@ -16,7 +16,7 @@ theme = "hulga"
   # show in HTML meta tag
   author = "akirakko"
   keywords = "HTML, tech, blog"
-  description = "徒然なるままにあれこれメモ"
+  description = "ネットワーク機器やLLM推論基盤、LiDARなどを、実際に買って、つないで、動かしてみた記録。"
 
   # change bulma's primary color
   # primaryColor = "#3e50b4"
