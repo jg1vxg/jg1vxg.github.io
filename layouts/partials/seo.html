@@ -1,0 +1,109 @@
+{{- /*
+  description / canonical / Open Graph / Twitter Card / JSON-LD
+
+  description: front matter `description` -> `summary` (or auto summary) -> site description
+  image:       front matter `images` (first) -> first <img> in content -> site icon
+  language:    front matter `inLanguage` (e.g. "en") -> site languageCode
+*/ -}}
+{{- $ISO8601 := "2006-01-02T15:04:05-07:00" -}}
+{{- $isPost := and .IsPage (eq .Section "post") -}}
+
+{{- $desc := "" -}}
+{{- if .IsHome -}}
+  {{- $desc = site.Params.description -}}
+{{- else if .IsPage -}}
+  {{- $desc = or .Description (.Summary | plainify | htmlUnescape) site.Params.description -}}
+{{- else -}}
+  {{- $desc = or .Description site.Params.description -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 -}}
+
+{{- $title := .Title -}}
+{{- if .IsHome -}}{{- $title = site.Title -}}{{- end -}}
+
+{{- $lang := or .Params.inLanguage site.LanguageCode -}}
+{{- $locale := "ja_JP" -}}
+{{- if hasPrefix $lang "en" -}}{{- $locale = "en_US" -}}{{- end -}}
+
+{{- $image := "" -}}
+{{- $hasPageImage := false -}}
+{{- if $isPost -}}
+  {{- with .Params.images -}}
+    {{- $image = index . 0 -}}
+  {{- else -}}
+    {{- with findRESubmatch `<img[^>]*\ssrc="([^"]+)"` .Content 1 -}}
+      {{- $image = index (index . 0) 1 | htmlUnescape -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $image -}}{{- $hasPageImage = true -}}{{- end -}}
+{{- end -}}
+{{- if not $image -}}{{- $image = "/favicon/web-app-manifest-512x512.png" -}}{{- end -}}
+{{- $image = $image | absURL -}}
+
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- with .Params.tags }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end }}
+{{- if .IsPage }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+{{- with $desc }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ $locale }}">
+<meta property="og:image" content="{{ $image }}">
+{{- if $isPost }}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .PublishDate.Format $ISO8601 }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format $ISO8601 }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- else }}
+<meta property="og:type" content="website">
+{{- end }}
+
+<meta name="twitter:card" content="{{ if $hasPageImage }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+{{- with $desc }}
+<meta name="twitter:description" content="{{ . }}">
+{{- end }}
+<meta name="twitter:image" content="{{ $image }}">
+
+{{- $author := partial "author.html" . | strings.TrimSpace -}}
+{{- $authorObj := dict "@type" "Person" "name" $author "url" ("/about/" | absURL) -}}
+{{- if $isPost }}
+  {{- $ld := dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" $desc
+      "url" .Permalink
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "datePublished" (.PublishDate.Format $ISO8601)
+      "dateModified" (.Lastmod.Format $ISO8601)
+      "inLanguage" $lang
+      "author" $authorObj
+      "publisher" $authorObj
+  -}}
+  {{- if $hasPageImage -}}{{- $ld = merge $ld (dict "image" (slice $image)) -}}{{- end -}}
+  {{- with .Params.tags -}}{{- $ld = merge $ld (dict "keywords" (delimit . ", ")) -}}{{- end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsHome }}
+  {{- $ld := dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" site.Title
+      "url" site.BaseURL
+      "description" $desc
+      "inLanguage" $lang
+      "author" $authorObj
+  }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
