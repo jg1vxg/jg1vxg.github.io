@@ -2,6 +2,7 @@
 title: "A Two-Tier KV Cache on the DGX Station GB300: Offloading GLM-5.3-Flash to Grace LPDDR under vLLM"
 date: 2026-11-30
 draft: false
+inLanguage: "en"
 tags: ["GB300", "DGX Station", "Grace Blackwell", "vLLM", "LLM inference", "KV cache", "NVFP4"]
 summary: "We serve GLM-5.3-Flash (NVFP4) on one DGX Station GB300 for a long-context workload (configured max context 1,048,576 tokens; realized prompts stay under 500k) and use its Grace LPDDR5X as a second KV-cache tier under vLLM. This covers the configuration, the device-ordering and allocator gotchas, the NUMA/CDMM situation on an R580 driver, and what the vLLM counters attribute to the offload tier."
 images: ["https://blog.akirakko.com/post/gb300-vllm-memory-hybrid/gb300-memory-hybrid.png"]

@@ -1,6 +1,7 @@
 baseURL = 'https://blog.akirakko.com/'
 languageCode = 'ja-jp'
 defaultContentLanguage = 'jp'
+timeZone = 'Asia/Tokyo'
 title = '徒然なるままにあれこれメモ'
 hasCJKLanguage = false
 # summaryLength = 80
